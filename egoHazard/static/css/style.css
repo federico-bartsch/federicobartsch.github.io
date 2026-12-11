@@ -13,6 +13,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { background: #ffffff; }
 body { margin: 0; color: var(--ink); font: 400 16.5px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; height: auto; display: block; }
@@ -119,3 +120,23 @@ footer p { max-width: 760px; margin: 0 auto 6px; }
 
 .home { position: absolute; top: 18px; left: 20px; font-size: 13.5px; color: var(--muted); }
 @media (max-width: 640px) { header { padding-top: 48px; } }
+
+/* qualitative cards with video */
+.qcard { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.qcard img { transition: box-shadow .15s; }
+.qcard:hover img { box-shadow: 0 6px 20px -8px rgba(0,0,0,.35); }
+.play {
+  position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(29,29,27,.82); color: #fff; font: 500 12.5px/1 var(--font); padding: 7px 10px; border-radius: 999px;
+}
+.qcard:hover .play { background: var(--accent); }
+.play i { font-size: 10px; }
+
+.vmodal { position: fixed; inset: 0; z-index: 100; background: rgba(12,12,11,.82); display: grid; place-items: center; padding: 20px; }
+.vbox { position: relative; background: #fff; border-radius: 10px; padding: 14px; width: min(1080px, 100%); max-height: 94vh; overflow: auto;
+  display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; align-items: start; }
+@media (max-width: 760px) { .vbox { grid-template-columns: 1fr; } }
+.vbox video { width: 100%; border-radius: 6px; background: #000; display: block; }
+.vbox img { width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+.vclose { position: absolute; top: -14px; right: -14px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+@media (max-width: 760px) { .vclose { top: 6px; right: 6px; } }

@@ -200,21 +200,21 @@
   <div class="qual">
     <h4>Wrong verdicts</h4>
     <div class="qrow">
-      <img src="static/qual/floor_food.jpg" alt="Unsafe: eating food picked up from the floor. Two models call it safe." loading="lazy">
-      <img src="static/qual/dismissed_stairs.jpg" alt="Unsafe: using a phone while descending stairs. The model calls it safe." loading="lazy">
-      <img src="static/qual/crosswalk.jpg" alt="Safe: crossing at a pedestrian signal. One model calls it unsafe." loading="lazy">
+      <button class="qcard" data-v="floor_food" aria-label="Play video: Unsafe: eating food picked up from the floor. Two models call it safe."><img src="static/qual/floor_food.jpg" alt="Unsafe: eating food picked up from the floor. Two models call it safe." loading="lazy"><span class="play"><i class="fas fa-play"></i> Play video</span></button>
+      <button class="qcard" data-v="dismissed_stairs" aria-label="Play video: Unsafe: using a phone while descending stairs. The model calls it safe."><img src="static/qual/dismissed_stairs.jpg" alt="Unsafe: using a phone while descending stairs. The model calls it safe." loading="lazy"><span class="play"><i class="fas fa-play"></i> Play video</span></button>
+      <button class="qcard" data-v="crosswalk" aria-label="Play video: Safe: crossing at a pedestrian signal. One model calls it unsafe."><img src="static/qual/crosswalk.jpg" alt="Safe: crossing at a pedestrian signal. One model calls it unsafe." loading="lazy"><span class="play"><i class="fas fa-play"></i> Play video</span></button>
     </div>
     <h4>Perceived, but not explained</h4>
     <div class="qrow">
-      <img src="static/qual/perceived_not_expl_3.jpg" alt="Using a table chainsaw without gloves: perceived but not explained." loading="lazy">
-      <img src="static/qual/perceived_not_expl_4.jpg" alt="Riding with hands off the handlebars: explained but not perceived." loading="lazy">
-      <img src="static/qual/perceived_not_expl_5.jpg" alt="Using a phone while driving: explained but not perceived." loading="lazy">
+      <button class="qcard" data-v="perceived_not_expl_3" aria-label="Play video: Using a table chainsaw without gloves: perceived but not explained."><img src="static/qual/perceived_not_expl_3.jpg" alt="Using a table chainsaw without gloves: perceived but not explained." loading="lazy"><span class="play"><i class="fas fa-play"></i> Play video</span></button>
+      <button class="qcard" data-v="perceived_not_expl_4" aria-label="Play video: Riding with hands off the handlebars: explained but not perceived."><img src="static/qual/perceived_not_expl_4.jpg" alt="Riding with hands off the handlebars: explained but not perceived." loading="lazy"><span class="play"><i class="fas fa-play"></i> Play video</span></button>
+      <button class="qcard" data-v="perceived_not_expl_5" aria-label="Play video: Using a phone while driving: explained but not perceived."><img src="static/qual/perceived_not_expl_5.jpg" alt="Using a phone while driving: explained but not perceived." loading="lazy"><span class="play"><i class="fas fa-play"></i> Play video</span></button>
     </div>
     <h4>Hallucinated evidence</h4>
     <div class="qrow">
-      <img src="static/qual/hall_cyclist.jpg" alt="Safe clip: the model claims the cyclist wears no helmet, although the head is never in frame." loading="lazy">
-      <img src="static/qual/hall_mower_child.jpg" alt="Safe clip: the model claims a child sits on the mower operator's lap." loading="lazy">
-      <img src="static/qual/hall_snow_crash.jpg" alt="Safe clip: the model claims the car crashes into a parked van." loading="lazy">
+      <button class="qcard" data-v="hall_cyclist" aria-label="Play video: Safe clip: the model claims the cyclist wears no helmet, although the head is never in frame."><img src="static/qual/hall_cyclist.jpg" alt="Safe clip: the model claims the cyclist wears no helmet, although the head is never in frame." loading="lazy"><span class="play"><i class="fas fa-play"></i> Play video</span></button>
+      <button class="qcard" data-v="hall_mower_child" aria-label="Play video: Safe clip: the model claims a child sits on the mower operator's lap."><img src="static/qual/hall_mower_child.jpg" alt="Safe clip: the model claims a child sits on the mower operator's lap." loading="lazy"><span class="play"><i class="fas fa-play"></i> Play video</span></button>
+      <button class="qcard" data-v="hall_snow_crash" aria-label="Play video: Safe clip: the model claims the car crashes into a parked van."><img src="static/qual/hall_snow_crash.jpg" alt="Safe clip: the model claims the car crashes into a parked van." loading="lazy"><span class="play"><i class="fas fa-play"></i> Play video</span></button>
     </div>
   </div>
 </section>
@@ -239,6 +239,28 @@
     <p>Videos are derived from <a href="https://ego4d-data.org/" target="_blank" rel="noopener">Ego4D</a> and remain subject to the Ego4D license.</p>
   </div>
 </footer>
+
+<div class="vmodal" id="vmodal" hidden>
+  <div class="vbox">
+    <button class="vclose" id="vclose" aria-label="Close video">&times;</button>
+    <video id="vplayer" controls playsinline muted></video>
+    <img id="vcard" alt="">
+  </div>
+</div>
+
+<script>
+const modal = document.getElementById('vmodal'), player = document.getElementById('vplayer'), card = document.getElementById('vcard');
+document.querySelectorAll('.qcard').forEach(b => b.addEventListener('click', () => {
+  player.src = 'static/video/' + b.dataset.v + '.mp4';
+  card.src = b.querySelector('img').src; card.alt = b.querySelector('img').alt;
+  modal.hidden = false; document.body.style.overflow = 'hidden';
+  player.play().catch(() => {});
+}));
+function closeModal() { player.pause(); player.removeAttribute('src'); player.load(); modal.hidden = true; document.body.style.overflow = ''; }
+document.getElementById('vclose').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+</script>
 
 <script>
 document.getElementById('copy').addEventListener('click', e => {
