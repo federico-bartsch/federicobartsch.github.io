@@ -84,7 +84,7 @@
   <figure class="fig">
     <div class="scroll"><img src="static/img/teaser.jpg" alt="A table-saw clip from EgoHazard where the hand touches the saw blade between 19.2 and 22.6 s, with one failing model answer for each of the five evaluation axes." width="3349" height="916"></div>
   </figure>
-  <p class="tldr">Video-LLMs can tell that a situation is unsafe, but not why.</p>
+  <p class="tldr">Models are better at detecting unsafe situations than at understanding why they are unsafe.</p>
   <div class="stats">
     <div class="stat"><b>500</b><small>real egocentric clips</small></div>
     <div class="stat"><b>329</b><small>annotated hazards</small></div>
@@ -95,7 +95,7 @@
 
 <section class="container">
   <h2>Benchmark</h2>
-  <p class="lead">250 unsafe and 250 safe clips mined from Ego4D narrations. Each hazard is an <b>action</b> paired with the <b>condition</b> that makes it risky, with its temporal span.</p>
+  <p class="lead">As an action is rarely unsafe per se, we describe each hazard as an <b>atom</b>, i.e., an action paired with the conditions that make it risky (e.g., <i>cycling</i> while <i>reading a phone</i>). 500 real egocentric clips, evenly split between safe and unsafe, with 329 hazard atoms across 8 hazard domains.</p>
   <figure class="fig">
     <div class="scroll"><img src="static/img/pipeline.jpg" alt="The four-step EgoHazard construction pipeline: source and chunking, text-based filtering, human review and labeling, finalizing annotations." width="3433" height="529" loading="lazy"></div>
   </figure>
@@ -108,17 +108,17 @@
     <div class="finding">
       <div class="f-text">
         <span class="f-n">01</span>
-        <h3>Detection &ne; understanding</h3>
-        <p>Models reach <b>65.6%</b> detection F1 on average, but only <b>27.0%</b> of explanations name the real hazard.</p>
+        <h3>Detecting more hazards does not imply better safety discrimination</h3>
+        <p>While models achieve an average F1 of <b>65.6%</b> on detection, only <b>27.0%</b> of explanations identify the underlying risk. Reasoning shifts an implicit safety threshold rather than improving detection.</p>
       </div>
-      <figure class="fig"><img src="static/img/reasoning.png" alt="Change in accuracy, precision, recall, perception and explanation when reasoning is enabled, per model." loading="lazy"><figcaption>Reasoning shifts recall by up to 34.9 points, accuracy by at most 5.1.</figcaption></figure>
+      <figure class="fig"><img src="static/img/reasoning.png" alt="Change in accuracy, precision, recall, perception and explanation when reasoning is enabled, per model." loading="lazy"><figcaption>Enabling reasoning changes recall by up to 34.9%, while accuracy changes by at most 5.1%.</figcaption></figure>
     </div>
 
     <div class="finding">
       <div class="f-text">
         <span class="f-n">02</span>
-        <h3>Seeing &ne; explaining</h3>
-        <p><b>34.3%</b> of hazards are perceived but not explained, even when the clip is correctly flagged as unsafe.</p>
+        <h3>Perceiving a hazard is not sufficient to explain it</h3>
+        <p>Even when models correctly classify unsafe videos, <b>34.3%</b> of hazards are perceived but not explained, nearly as many as those correctly perceived and explained (36.8%).</p>
       </div>
       <figure class="fig"><img src="static/img/pnx_cells.png" alt="Share of hazards perceived and explained, perceived but not explained, explained but not perceived, and neither." loading="lazy"><figcaption>Perception (P) vs. explanation (E) on unsafe clips.</figcaption></figure>
     </div>
@@ -126,28 +126,28 @@
     <div class="finding">
       <div class="f-text">
         <span class="f-n">03</span>
-        <h3>Temporal hazards are missed</h3>
-        <p>Open models explain only <b>3.0%</b> of hazards that need more than one frame.</p>
+        <h3>Temporal reasoning is a major challenge</h3>
+        <p>Hazards that unfold over time are largely not recognized. Open models explain only <b>3.0%</b> of temporal hazards on average, with no model exceeding 7.9%.</p>
       </div>
-      <figure class="fig"><img src="static/img/temporal_gap.png" alt="Perception, explanation, recall and F1 on non-temporal vs temporal hazards, for open and closed models." loading="lazy"><figcaption>Non-temporal vs. temporal hazards (hatched: open models).</figcaption></figure>
+      <figure class="fig"><img src="static/img/temporal_gap.png" alt="Perception, explanation, recall and F1 on non-temporal vs temporal hazards, for open and closed models." loading="lazy"><figcaption>Performance on non-temporal and temporal hazards.</figcaption></figure>
     </div>
 
     <div class="finding">
       <div class="f-text">
         <span class="f-n">04</span>
-        <h3>False alarms are hallucinated</h3>
-        <p><b>34.5%</b> of the claims behind false positives are not supported by the video.</p>
+        <h3>Models hallucinate to justify their decisions</h3>
+        <p><b>34.5%</b> of the claims justifying false positives are hallucinated (22.3% verifiable and 12.2% unverifiable).</p>
       </div>
-      <figure class="fig"><img src="static/img/hallucination.png" alt="Per-model counts of supported, verifiable-hallucination and unverifiable-hallucination claims in false-positive explanations." loading="lazy"><figcaption>Claims in false-positive explanations, per model.</figcaption></figure>
+      <figure class="fig"><img src="static/img/hallucination.png" alt="Per-model counts of supported, verifiable-hallucination and unverifiable-hallucination claims in false-positive explanations." loading="lazy"><figcaption>Atomic claims in false-positive explanations for each model.</figcaption></figure>
     </div>
 
     <div class="finding">
       <div class="f-text">
         <span class="f-n">05</span>
-        <h3>The wearer biases the verdict</h3>
-        <p>Calling the wearer a <b>novice</b> raises more alarms, and calling them an <b>expert</b> raises fewer, on the same video.</p>
+        <h3>Models are not robust to persona attributes</h3>
+        <p>Describing the wearer as a <b>novice</b> generally increases recall and decreases precision, whereas describing them as an <b>expert</b> produces the opposite effect, even when the visual evidence remains identical.</p>
       </div>
-      <figure class="fig"><img src="static/img/persona.png" alt="Percentage of clips flagged unsafe with no persona, an expert wearer or a novice wearer, and the change in F1." loading="lazy"><figcaption>Clips flagged unsafe with an expert or novice wearer.</figcaption></figure>
+      <figure class="fig"><img src="static/img/persona.png" alt="Percentage of clips flagged unsafe with no persona, an expert wearer or a novice wearer, and the change in F1." loading="lazy"><figcaption>% of clips labeled unsafe with no persona, an expert or a novice wearer.</figcaption></figure>
     </div>
 
   </div>
