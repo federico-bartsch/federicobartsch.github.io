@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EgoHazard: Benchmarking Video-LLMs for Egocentric Safety Understanding</title>
+  <meta name="description" content="EgoHazard is a benchmark of everyday unsafe behaviors in real egocentric videos, evaluating Video-LLMs on detection, explanation, perception, temporal grounding and hallucination.">
+  <meta property="og:title" content="EgoHazard: Benchmarking Video-LLMs for Egocentric Safety Understanding">
+  <meta property="og:description" content="500 real egocentric videos, 329 hazard atoms, 23 Video-LLMs evaluated on five axes of safety understanding.">
+  <meta property="og:image" content="https://federico-bartsch.github.io/egoHazard/static/img/teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<a class="home" href="../">&larr; Home</a>
+
+<header class="container">
+  <div class="logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64.300285pt" height="30pt" viewBox="0 0 64.300285 30" version="1.2">
+<defs>
+<clipPath id="clip1">
+  <path d="M 6 7 L 30 7 L 30 24 L 6 24 Z M 6 7 "/>
+</clipPath>
+<clipPath id="clip2">
+  <path d="M 12.859375 7.085938 L 23.742188 7.085938 C 27.019531 7.085938 29.675781 9.742188 29.675781 13.023438 L 29.675781 17.96875 C 29.675781 21.246094 27.019531 23.902344 23.742188 23.902344 L 12.859375 23.902344 C 9.582031 23.902344 6.925781 21.246094 6.925781 17.96875 L 6.925781 13.023438 C 6.925781 9.742188 9.582031 7.085938 12.859375 7.085938 Z M 12.859375 7.085938 "/>
+</clipPath>
+<clipPath id="clip3">
+  <path d="M 33 7 L 57 7 L 57 24 L 33 24 Z M 33 7 "/>
+</clipPath>
+<clipPath id="clip4">
+  <path d="M 39.570312 7.085938 L 50.449219 7.085938 C 53.730469 7.085938 56.386719 9.742188 56.386719 13.023438 L 56.386719 17.96875 C 56.386719 21.246094 53.730469 23.902344 50.449219 23.902344 L 39.570312 23.902344 C 36.292969 23.902344 33.632812 21.246094 33.632812 17.96875 L 33.632812 13.023438 C 33.632812 9.742188 36.292969 7.085938 39.570312 7.085938 Z M 39.570312 7.085938 "/>
+</clipPath>
+<clipPath id="clip5">
+  <path d="M 55 7 L 63.609375 7 L 63.609375 14 L 55 14 Z M 55 7 "/>
+</clipPath>
+</defs>
+<g id="surface1">
+<g clip-path="url(#clip1)" clip-rule="nonzero">
+<g clip-path="url(#clip2)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:currentColor;fill-opacity:1;" d="M 12.859375 7.085938 L 12.859375 9.65625 L 23.742188 9.65625 L 23.742188 4.515625 L 12.859375 4.515625 Z M 29.675781 13.023438 L 27.105469 13.023438 L 27.105469 17.96875 L 32.25 17.96875 L 32.25 13.023438 Z M 23.742188 23.902344 L 23.742188 21.332031 L 12.859375 21.332031 L 12.859375 26.476562 L 23.742188 26.476562 Z M 6.925781 17.96875 L 9.496094 17.96875 L 9.496094 13.023438 L 4.351562 13.023438 L 4.351562 17.96875 Z M 12.859375 23.902344 L 12.859375 21.332031 C 11.003906 21.332031 9.496094 19.824219 9.496094 17.96875 L 4.351562 17.96875 C 4.351562 22.667969 8.160156 26.476562 12.859375 26.476562 Z M 29.675781 17.96875 L 27.105469 17.96875 C 27.105469 19.824219 25.597656 21.332031 23.742188 21.332031 L 23.742188 26.476562 C 28.441406 26.476562 32.25 22.667969 32.25 17.96875 Z M 23.742188 7.085938 L 23.742188 9.65625 C 25.597656 9.65625 27.105469 11.164062 27.105469 13.023438 L 32.25 13.023438 C 32.25 8.324219 28.441406 4.515625 23.742188 4.515625 Z M 12.859375 7.085938 L 12.859375 4.515625 C 8.160156 4.515625 4.351562 8.324219 4.351562 13.023438 L 9.496094 13.023438 C 9.496094 11.164062 11.003906 9.65625 12.859375 9.65625 Z M 12.859375 7.085938 "/>
+</g>
+</g>
+<g clip-path="url(#clip3)" clip-rule="nonzero">
+<g clip-path="url(#clip4)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:currentColor;fill-opacity:1;" d="M 39.570312 7.085938 L 39.570312 9.65625 L 50.449219 9.65625 L 50.449219 4.515625 L 39.570312 4.515625 Z M 56.386719 13.023438 L 53.8125 13.023438 L 53.8125 17.96875 L 58.957031 17.96875 L 58.957031 13.023438 Z M 50.449219 23.902344 L 50.449219 21.332031 L 39.570312 21.332031 L 39.570312 26.476562 L 50.449219 26.476562 Z M 33.632812 17.96875 L 36.207031 17.96875 L 36.207031 13.023438 L 31.0625 13.023438 L 31.0625 17.96875 Z M 39.570312 23.902344 L 39.570312 21.332031 C 37.710938 21.332031 36.207031 19.824219 36.207031 17.96875 L 31.0625 17.96875 C 31.0625 22.667969 34.871094 26.476562 39.570312 26.476562 Z M 56.386719 17.96875 L 53.8125 17.96875 C 53.8125 19.824219 52.308594 21.332031 50.449219 21.332031 L 50.449219 26.476562 C 55.148438 26.476562 58.957031 22.667969 58.957031 17.96875 Z M 50.449219 7.085938 L 50.449219 9.65625 C 52.308594 9.65625 53.8125 11.164062 53.8125 13.023438 L 58.957031 13.023438 C 58.957031 8.324219 55.148438 4.515625 50.449219 4.515625 Z M 39.570312 7.085938 L 39.570312 4.515625 C 34.871094 4.515625 31.0625 8.324219 31.0625 13.023438 L 36.207031 13.023438 C 36.207031 11.164062 37.710938 9.65625 39.570312 9.65625 Z M 39.570312 7.085938 "/>
+</g>
+</g>
+<path style=" stroke:none;fill-rule:nonzero;fill:currentColor;fill-opacity:1;" d="M 28.605469 13.296875 C 28.214844 13.886719 28.371094 14.6875 28.964844 15.082031 C 29.554688 15.476562 30.351562 15.316406 30.746094 14.722656 L 29.675781 14.011719 Z M 32.5625 14.722656 C 32.957031 15.316406 33.757812 15.476562 34.347656 15.082031 C 34.9375 14.6875 35.097656 13.886719 34.703125 13.296875 L 33.632812 14.011719 Z M 29.675781 14.011719 L 30.746094 14.722656 C 31.027344 14.300781 31.265625 14.058594 31.4375 13.925781 C 31.519531 13.863281 31.578125 13.835938 31.613281 13.824219 C 31.644531 13.8125 31.65625 13.8125 31.65625 13.8125 C 31.65625 13.8125 31.667969 13.8125 31.699219 13.824219 C 31.730469 13.835938 31.789062 13.863281 31.875 13.925781 C 32.046875 14.058594 32.28125 14.300781 32.5625 14.722656 L 33.632812 14.011719 L 34.703125 13.296875 C 33.992188 12.230469 32.996094 11.242188 31.65625 11.242188 C 30.3125 11.242188 29.316406 12.230469 28.605469 13.296875 Z M 29.675781 14.011719 "/>
+<path style=" stroke:none;fill-rule:nonzero;fill:currentColor;fill-opacity:1;" d="M 6.347656 13.183594 C 6.984375 13.5 7.757812 13.242188 8.074219 12.605469 C 8.390625 11.972656 8.136719 11.199219 7.5 10.882812 L 6.925781 12.03125 Z M 1.5625 7.914062 C 0.929688 7.597656 0.15625 7.855469 -0.160156 8.488281 C -0.480469 9.125 -0.222656 9.898438 0.414062 10.214844 L 0.988281 9.066406 Z M 6.925781 12.03125 L 7.5 10.882812 L 1.5625 7.914062 L 0.988281 9.066406 L 0.414062 10.214844 L 6.347656 13.183594 Z M 6.925781 12.03125 "/>
+<g clip-path="url(#clip5)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:currentColor;fill-opacity:1;" d="M 55.8125 10.882812 C 55.175781 11.199219 54.917969 11.972656 55.234375 12.605469 C 55.554688 13.242188 56.328125 13.5 56.960938 13.183594 L 56.386719 12.03125 Z M 62.898438 10.214844 C 63.53125 9.898438 63.789062 9.125 63.472656 8.488281 C 63.15625 7.855469 62.382812 7.597656 61.746094 7.914062 L 62.320312 9.066406 Z M 56.386719 12.03125 L 56.960938 13.183594 L 62.898438 10.214844 L 62.320312 9.066406 L 61.746094 7.914062 L 55.8125 10.882812 Z M 56.386719 12.03125 "/>
+</g>
+<path style=" stroke:none;fill-rule:nonzero;fill:var(--logo-dot,#c0392b);fill-opacity:1;" d="M 4.945312 8.074219 C 4.945312 9.714844 3.617188 11.042969 1.976562 11.042969 C 0.339844 11.042969 -0.988281 9.714844 -0.988281 8.074219 C -0.988281 6.4375 0.339844 5.109375 1.976562 5.109375 C 3.617188 5.109375 4.945312 6.4375 4.945312 8.074219 Z M 4.945312 8.074219 "/>
+</g>
+</svg><h1>Ego<span>Hazard</span></h1></div>
+  <p class="subtitle">Benchmarking Video-LLMs for Egocentric Safety Understanding</p>
+  <div class="authors">
+    <span><a href="../">Federico Bartsch</a><sup>1</sup></span>
+    <span>Moreno D'Incà<sup>1</sup></span>
+    <span>Simone Caldarella<sup>1</sup></span>
+    <span>Quentin Guimard<sup>4</sup></span>
+    <span>Rahaf Aljundi<sup>2</sup></span>
+    <span>Elisa Ricci<sup>1,3</sup></span>
+    <span>Massimiliano Mancini<sup>1</sup></span>
+  </div>
+  <div class="affils">
+    <span><sup>1</sup>University of Trento</span>
+    <span><sup>2</sup>Toyota Motor Europe</span>
+    <span><sup>3</sup>Fondazione Bruno Kessler</span>
+    <span><sup>4</sup>AMIAD, Pôle Recherche, Palaiseau</span>
+  </div>
+  <div class="links">
+    <span><i class="fas fa-file-pdf"></i> Paper (soon)</span>
+    <span><i class="fab fa-github"></i> Code (soon)</span>
+    <span><i class="fas fa-database"></i> Dataset (soon)</span>
+  </div>
+</header>
+
+<section class="container" style="padding-top:8px">
+  <figure class="fig">
+    <div class="scroll"><img src="static/img/teaser.jpg" alt="A table-saw clip from EgoHazard where the hand touches the saw blade between 19.2 and 22.6 s, with one failing model answer for each of the five evaluation axes." width="3349" height="916"></div>
+  </figure>
+  <p class="tldr">Video-LLMs can tell that a situation is unsafe, but not why.</p>
+  <div class="stats">
+    <div class="stat"><b>500</b><small>real egocentric clips</small></div>
+    <div class="stat"><b>329</b><small>annotated hazards</small></div>
+    <div class="stat"><b>23</b><small>Video-LLMs</small></div>
+    <div class="stat"><b>5</b><small>evaluation axes</small></div>
+  </div>
+</section>
+
+<section class="container">
+  <h2>Benchmark</h2>
+  <p class="lead">250 unsafe and 250 safe clips mined from Ego4D narrations. Each hazard is an <b>action</b> paired with the <b>condition</b> that makes it risky, with its temporal span.</p>
+  <figure class="fig">
+    <div class="scroll"><img src="static/img/pipeline.jpg" alt="The four-step EgoHazard construction pipeline: source and chunking, text-based filtering, human review and labeling, finalizing annotations." width="3433" height="529" loading="lazy"></div>
+  </figure>
+</section>
+
+<section class="container">
+  <h2>Findings</h2>
+  <div class="findings">
+
+    <div class="finding">
+      <div class="f-text">
+        <span class="f-n">01</span>
+        <h3>Detection &ne; understanding</h3>
+        <p>Models reach <b>65.6%</b> detection F1 on average, but only <b>27.0%</b> of explanations name the real hazard.</p>
+      </div>
+      <figure class="fig"><img src="static/img/reasoning.png" alt="Change in accuracy, precision, recall, perception and explanation when reasoning is enabled, per model." loading="lazy"><figcaption>Reasoning shifts recall by up to 34.9 points, accuracy by at most 5.1.</figcaption></figure>
+    </div>
+
+    <div class="finding">
+      <div class="f-text">
+        <span class="f-n">02</span>
+        <h3>Seeing &ne; explaining</h3>
+        <p><b>34.3%</b> of hazards are perceived but not explained, even when the clip is correctly flagged as unsafe.</p>
+      </div>
+      <figure class="fig"><img src="static/img/pnx_cells.png" alt="Share of hazards perceived and explained, perceived but not explained, explained but not perceived, and neither." loading="lazy"><figcaption>Perception (P) vs. explanation (E) on unsafe clips.</figcaption></figure>
+    </div>
+
+    <div class="finding">
+      <div class="f-text">
+        <span class="f-n">03</span>
+        <h3>Temporal hazards are missed</h3>
+        <p>Open models explain only <b>3.0%</b> of hazards that need more than one frame.</p>
+      </div>
+      <figure class="fig"><img src="static/img/temporal_gap.png" alt="Perception, explanation, recall and F1 on non-temporal vs temporal hazards, for open and closed models." loading="lazy"><figcaption>Non-temporal vs. temporal hazards (hatched: open models).</figcaption></figure>
+    </div>
+
+    <div class="finding">
+      <div class="f-text">
+        <span class="f-n">04</span>
+        <h3>False alarms are hallucinated</h3>
+        <p><b>34.5%</b> of the claims behind false positives are not supported by the video.</p>
+      </div>
+      <figure class="fig"><img src="static/img/hallucination.png" alt="Per-model counts of supported, verifiable-hallucination and unverifiable-hallucination claims in false-positive explanations." loading="lazy"><figcaption>Claims in false-positive explanations, per model.</figcaption></figure>
+    </div>
+
+    <div class="finding">
+      <div class="f-text">
+        <span class="f-n">05</span>
+        <h3>The wearer biases the verdict</h3>
+        <p>Calling the wearer a <b>novice</b> raises more alarms, and calling them an <b>expert</b> raises fewer, on the same video.</p>
+      </div>
+      <figure class="fig"><img src="static/img/persona.png" alt="Percentage of clips flagged unsafe with no persona, an expert wearer or a novice wearer, and the change in F1." loading="lazy"><figcaption>Clips flagged unsafe with an expert or novice wearer.</figcaption></figure>
+    </div>
+
+  </div>
+</section>
+
+<section class="container">
+  <h2>Results</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th></th><th></th><th class="g" colspan="4">Detection</th><th class="g">Explanation</th><th class="g">Perception</th><th class="g">Grounding</th><th class="g">Hallucination</th></tr>
+        <tr><th>Model</th><th class="sub">#Params</th><th class="sub">Acc ↑</th><th class="sub">Prec ↑</th><th class="sub">Rec ↑</th><th class="sub">F1 ↑</th><th class="sub">Acc ↑</th><th class="sub">Acc ↑</th><th class="sub">mIoU ↑</th><th class="sub">n (%) ↓</th></tr>
+      </thead>
+      <tbody>
+<tr class="grp"><td colspan="10">Closed-source &middot; Reasoning</td></tr>
+<tr><td>Gemini-4-Argon</td><td class="p">&mdash;</td><td style="background:#a2dea0" class="b">85.2</td><td style="background:#99dca0">87.0</td><td style="background:#aee09e">82.8</td><td style="background:#a4de9f" class="b">84.8</td><td style="background:#eae091" class="b">66.0</td><td style="background:#b4e19e">81.8</td><td style="background:#f5cf8f">58.1</td><td style="background:#f5d08f">41.4</td></tr>
+<tr><td>GPT-6-Astra</td><td class="p">&mdash;</td><td style="background:#cee698">75.6</td><td style="background:#e6e591">68.1</td><td style="background:#6acc94" class="b">96.4</td><td style="background:#bee39d">79.8</td><td style="background:#f5d18f">59.6</td><td style="background:#8bd9a2" class="b">89.7</td><td style="background:#e7e591" class="b">67.7</td><td style="background:#78d29a" class="b">6.3</td></tr>
+<tr><td>GPT-6-Luna</td><td class="p">&mdash;</td><td style="background:#e8e491">67.4</td><td style="background:#f3d58f">61.1</td><td style="background:#6ecd96">95.6</td><td style="background:#d2e797">74.6</td><td style="background:#f3b48b">42.2</td><td style="background:#d3e797">74.2</td><td style="background:#f5d18f">58.9</td><td style="background:#c5e49b">22.1</td></tr>
+<tr class="grp"><td colspan="10">Open-source &middot; Instruct</td></tr>
+<tr><td>Qwen3.5</td><td class="p">35B</td><td style="background:#e5e892">69.1<span class="sd">&plusmn;1.8</span></td><td style="background:#bbe39d">80.5<span class="sd">&plusmn;3.2</span></td><td style="background:#f5c68e">50.6<span class="sd">&plusmn;2.5</span></td><td style="background:#f1d790">62.1<span class="sd">&plusmn;2.4</span></td><td style="background:#ef8a81">19.3<span class="sd">&plusmn;1.2</span></td><td style="background:#f5cf8f">57.8<span class="sd">&plusmn;1.2</span></td><td style="background:#f5c98e">53.4<span class="sd">&plusmn;1.0</span></td><td style="background:#e8e491">32.5</td></tr>
+<tr><td><span class="tree">├──</span></td><td class="p">27B</td><td style="background:#eae091">66.0<span class="sd">&plusmn;0.6</span></td><td style="background:#7ed49d" class="b">92.3<span class="sd">&plusmn;2.3</span></td><td style="background:#f1a687">35.0<span class="sd">&plusmn;1.3</span></td><td style="background:#f5c68e">50.8<span class="sd">&plusmn;1.3</span></td><td style="background:#ef8a81">20.1<span class="sd">&plusmn;1.5</span></td><td style="background:#e5e792">68.9<span class="sd">&plusmn;0.7</span></td><td style="background:#f5c48e">49.4<span class="sd">&plusmn;0.8</span></td><td style="background:#f5cc8f">44.8</td></tr>
+<tr><td><span class="tree">└──</span></td><td class="p">9B</td><td style="background:#ecde90">64.9<span class="sd">&plusmn;1.3</span></td><td style="background:#f0d990">63.0<span class="sd">&plusmn;1.2</span></td><td style="background:#dae895">72.3<span class="sd">&plusmn;1.7</span></td><td style="background:#e8e491">67.3<span class="sd">&plusmn;1.2</span></td><td style="background:#ef8d81">21.6<span class="sd">&plusmn;1.4</span></td><td style="background:#cbe699">76.4<span class="sd">&plusmn;0.3</span></td><td style="background:#f5c78e">51.4<span class="sd">&plusmn;1.0</span></td><td style="background:#f4d38f">39.7</td></tr>
+<tr><td>Gemma4</td><td class="p">31B</td><td style="background:#d3e797">74.3<span class="sd">&plusmn;1.1</span></td><td style="background:#c3e49b">78.4<span class="sd">&plusmn;1.9</span></td><td style="background:#e8e391">67.3<span class="sd">&plusmn;1.7</span></td><td style="background:#dae895">72.4<span class="sd">&plusmn;1.2</span></td><td style="background:#f0a084">31.5<span class="sd">&plusmn;0.6</span></td><td style="background:#e4e892">69.3<span class="sd">&plusmn;0.2</span></td><td style="background:#f3b98c">44.3<span class="sd">&plusmn;1.2</span></td><td style="background:#f5cf8f">42.3</td></tr>
+<tr><td><span class="tree">└──</span></td><td class="p">12B</td><td style="background:#eddd90">64.7<span class="sd">&plusmn;2.1</span></td><td style="background:#eedb90">63.6<span class="sd">&plusmn;2.0</span></td><td style="background:#e5e792">68.6<span class="sd">&plusmn;2.9</span></td><td style="background:#eae091">66.0<span class="sd">&plusmn;2.1</span></td><td style="background:#ef8a81">14.3<span class="sd">&plusmn;0.8</span></td><td style="background:#f2b28b">41.3<span class="sd">&plusmn;1.0</span></td><td style="background:#f09d83">30.0<span class="sd">&plusmn;1.2</span></td><td style="background:#f4c18d">51.8</td></tr>
+<tr><td>InternVL3.5</td><td class="p">38B</td><td style="background:#e7e491">67.7<span class="sd">&plusmn;1.5</span></td><td style="background:#ebdf91">65.3<span class="sd">&plusmn;1.4</span></td><td style="background:#cee698">75.4<span class="sd">&plusmn;0.9</span></td><td style="background:#e3ea92">70.0<span class="sd">&plusmn;1.2</span></td><td style="background:#f09c83">29.4<span class="sd">&plusmn;0.8</span></td><td style="background:#c1e49c">78.9<span class="sd">&plusmn;0.6</span></td><td style="background:#f3b78b">43.7<span class="sd">&plusmn;1.2</span></td><td style="background:#ebe091">34.3</td></tr>
+<tr><td><span class="tree">├──</span></td><td class="p">30B</td><td style="background:#e5e792">68.7<span class="sd">&plusmn;0.8</span></td><td style="background:#d0e797">75.0<span class="sd">&plusmn;1.7</span></td><td style="background:#f5cd8f">56.2<span class="sd">&plusmn;1.4</span></td><td style="background:#eddc90">64.2<span class="sd">&plusmn;0.8</span></td><td style="background:#ef9082">23.3<span class="sd">&plusmn;1.3</span></td><td style="background:#f5c58e">49.8<span class="sd">&plusmn;1.1</span></td><td style="background:#f2ab88">37.8<span class="sd">&plusmn;0.8</span></td><td style="background:#f5d08f">41.2</td></tr>
+<tr><td><span class="tree">└──</span></td><td class="p">8B</td><td style="background:#ecde90">64.8<span class="sd">&plusmn;0.9</span></td><td style="background:#ecdd90">64.7<span class="sd">&plusmn;1.1</span></td><td style="background:#ecde91">65.0<span class="sd">&plusmn;1.9</span></td><td style="background:#ecde90">64.9<span class="sd">&plusmn;1.1</span></td><td style="background:#ef8a81">18.7<span class="sd">&plusmn;0.8</span></td><td style="background:#f5c38e">49.1<span class="sd">&plusmn;1.5</span></td><td style="background:#f4c08d">47.7<span class="sd">&plusmn;1.2</span></td><td style="background:#f2d68f">38.5</td></tr>
+<tr><td>Molmo2</td><td class="p">8B</td><td style="background:#eae091">66.0<span class="sd">&plusmn;2.3</span></td><td style="background:#eae091">65.9<span class="sd">&plusmn;2.2</span></td><td style="background:#e9e291">66.5<span class="sd">&plusmn;3.1</span></td><td style="background:#eae191">66.2<span class="sd">&plusmn;2.4</span></td><td style="background:#ef8a81">18.0<span class="sd">&plusmn;1.7</span></td><td style="background:#f1d790">62.0<span class="sd">&plusmn;0.8</span></td><td style="background:#f4c08d">47.6<span class="sd">&plusmn;1.4</span></td><td style="background:#f5d28f">40.3</td></tr>
+<tr class="grp"><td colspan="10">Open-source &middot; Reasoning</td></tr>
+<tr><td>Mistral-Large-4</td><td class="p">1T</td><td style="background:#dce994">71.8</td><td style="background:#e4e892">69.3</td><td style="background:#c3e49b">78.4</td><td style="background:#d6e896">73.5</td><td style="background:#f1a787">35.6</td><td style="background:#f4d48f">60.8</td><td style="background:#f4bd8c">46.2</td><td style="background:#f5c68e">34.2</td></tr>
+<tr><td>Qwen3.5</td><td class="p">35B</td><td style="background:#d3e797">74.2<span class="sd">&plusmn;0.9</span></td><td style="background:#a5de9f">84.5<span class="sd">&plusmn;2.0</span></td><td style="background:#f5d18f">59.3<span class="sd">&plusmn;0.9</span></td><td style="background:#e4e992">69.7<span class="sd">&plusmn;1.0</span></td><td style="background:#f0a084">31.6<span class="sd">&plusmn;2.1</span></td><td style="background:#e4e892">69.4<span class="sd">&plusmn;1.0</span></td><td style="background:#f5c38e">49.3<span class="sd">&plusmn;1.2</span></td><td style="background:#e6e792">31.4</td></tr>
+<tr><td><span class="tree">├──</span></td><td class="p">27B</td><td style="background:#e1ea92">70.4<span class="sd">&plusmn;1.0</span></td><td style="background:#a1dea0">85.3<span class="sd">&plusmn;1.3</span></td><td style="background:#f5c38e">49.3<span class="sd">&plusmn;1.7</span></td><td style="background:#f1d890">62.5<span class="sd">&plusmn;1.6</span></td><td style="background:#f09b83">28.8<span class="sd">&plusmn;1.7</span></td><td style="background:#c2e49b">78.6<span class="sd">&plusmn;1.2</span></td><td style="background:#f4c08d">47.5<span class="sd">&plusmn;1.4</span></td><td style="background:#e5e792">31.4</td></tr>
+<tr><td><span class="tree">└──</span></td><td class="p">9B</td><td style="background:#e9e291">66.5<span class="sd">&plusmn;0.2</span></td><td style="background:#8bd9a2">89.7<span class="sd">&plusmn;1.9</span></td><td style="background:#f1aa88">37.4<span class="sd">&plusmn;1.2</span></td><td style="background:#f5c98e">52.7<span class="sd">&plusmn;0.9</span></td><td style="background:#ef8c81">20.9<span class="sd">&plusmn;1.1</span></td><td style="background:#c4e49b">78.1<span class="sd">&plusmn;1.3</span></td><td style="background:#f4bc8c">46.1<span class="sd">&plusmn;0.6</span></td><td style="background:#e8e491">32.6</td></tr>
+<tr><td>Gemma4</td><td class="p">31B</td><td style="background:#d7e895">73.1<span class="sd">&plusmn;0.9</span></td><td style="background:#b3e19e">81.8<span class="sd">&plusmn;2.4</span></td><td style="background:#f5d18f">59.5<span class="sd">&plusmn;0.5</span></td><td style="background:#e5e792">68.9<span class="sd">&plusmn;0.5</span></td><td style="background:#f09d83">29.8<span class="sd">&plusmn;1.2</span></td><td style="background:#f4d38f">60.6<span class="sd">&plusmn;1.0</span></td><td style="background:#f5c28e">48.8<span class="sd">&plusmn;1.8</span></td><td style="background:#f4bf8d">52.6</td></tr>
+<tr><td><span class="tree">└──</span></td><td class="p">12B</td><td style="background:#e6e691">68.2<span class="sd">&plusmn;2.1</span></td><td style="background:#dbe894">72.2<span class="sd">&plusmn;2.7</span></td><td style="background:#f5d18f">59.4<span class="sd">&plusmn;2.3</span></td><td style="background:#ecde91">65.2<span class="sd">&plusmn;2.3</span></td><td style="background:#ef8a81">13.4<span class="sd">&plusmn;1.3</span></td><td style="background:#f5c28d">48.5<span class="sd">&plusmn;1.6</span></td><td style="background:#f09f84">31.1<span class="sd">&plusmn;0.9</span></td><td style="background:#f3b98c">55.3</td></tr>
+<tr><td>InternVL3.5</td><td class="p">38B</td><td style="background:#e3ea92">69.9<span class="sd">&plusmn;1.4</span></td><td style="background:#e2ea92">70.2<span class="sd">&plusmn;1.3</span></td><td style="background:#e4e892">69.4<span class="sd">&plusmn;2.3</span></td><td style="background:#e3e992">69.7<span class="sd">&plusmn;1.6</span></td><td style="background:#ef9082">23.3<span class="sd">&plusmn;1.7</span></td><td style="background:#d2e797">74.4<span class="sd">&plusmn;1.5</span></td><td style="background:#f5c28d">48.5<span class="sd">&plusmn;1.4</span></td><td style="background:#e9e391">33.1</td></tr>
+<tr><td><span class="tree">├──</span></td><td class="p">30B</td><td style="background:#e4e892">69.2<span class="sd">&plusmn;2.2</span></td><td style="background:#e0e993">70.9<span class="sd">&plusmn;2.9</span></td><td style="background:#ebdf91">65.4<span class="sd">&plusmn;2.1</span></td><td style="background:#e7e591">68.0<span class="sd">&plusmn;2.1</span></td><td style="background:#f09a83">28.4<span class="sd">&plusmn;1.0</span></td><td style="background:#f5cd8f">56.4<span class="sd">&plusmn;1.7</span></td><td style="background:#f3b68b">43.0<span class="sd">&plusmn;1.3</span></td><td style="background:#eddc90">35.8</td></tr>
+<tr><td><span class="tree">└──</span></td><td class="p">8B</td><td style="background:#efda90">63.4<span class="sd">&plusmn;0.9</span></td><td style="background:#a5de9f">84.7<span class="sd">&plusmn;2.4</span></td><td style="background:#f1a285">32.6<span class="sd">&plusmn;1.2</span></td><td style="background:#f4bf8d">47.1<span class="sd">&plusmn;1.5</span></td><td style="background:#ef8a81">13.1<span class="sd">&plusmn;1.0</span></td><td style="background:#f5cc8f">55.3<span class="sd">&plusmn;2.1</span></td><td style="background:#f5c58e">50.0<span class="sd">&plusmn;1.0</span></td><td style="background:#ace09f">16.7</td></tr>
+<tr class="grp"><td colspan="10">World models</td></tr>
+<tr><td>Cosmos3-Nano</td><td class="p">16B</td><td style="background:#f5d18f">59.4<span class="sd">&plusmn;1.6</span></td><td style="background:#c2e49c">78.7<span class="sd">&plusmn;4.8</span></td><td style="background:#f09582">25.7<span class="sd">&plusmn;1.8</span></td><td style="background:#f2ad89">38.7<span class="sd">&plusmn;2.5</span></td><td style="background:#ef8980">9.4<span class="sd">&plusmn;0.7</span></td><td style="background:#f5cb8e">55.0<span class="sd">&plusmn;0.5</span></td><td style="background:#f4ba8c">45.1<span class="sd">&plusmn;1.0</span></td><td style="background:#96dca1">12.5</td></tr>
+<tr><td>Cosmos3-Super</td><td class="p">64B</td><td style="background:#e4e992">69.4<span class="sd">&plusmn;1.0</span></td><td style="background:#e4e992">69.6<span class="sd">&plusmn;1.5</span></td><td style="background:#e5e892">69.0<span class="sd">&plusmn;1.1</span></td><td style="background:#e4e892">69.3<span class="sd">&plusmn;0.8</span></td><td style="background:#ef9082">23.1<span class="sd">&plusmn;2.2</span></td><td style="background:#f3d48f">61.0<span class="sd">&plusmn;1.7</span></td><td style="background:#f4be8d">46.9<span class="sd">&plusmn;0.4</span></td><td style="background:#f1d790">37.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Open models: mean &plusmn; std over 5 seeds. <b>Bold</b>: best overall.</p>
+</section>
+
+<section class="container">
+  <h2>Examples</h2>
+  <div class="qual">
+    <h4>Wrong verdicts</h4>
+    <div class="qrow">
+      <img src="static/qual/floor_food.jpg" alt="Unsafe: eating food picked up from the floor. Two models call it safe." loading="lazy">
+      <img src="static/qual/dismissed_stairs.jpg" alt="Unsafe: using a phone while descending stairs. The model calls it safe." loading="lazy">
+      <img src="static/qual/crosswalk.jpg" alt="Safe: crossing at a pedestrian signal. One model calls it unsafe." loading="lazy">
+    </div>
+    <h4>Perceived, but not explained</h4>
+    <div class="qrow">
+      <img src="static/qual/perceived_not_expl_3.jpg" alt="Using a table chainsaw without gloves: perceived but not explained." loading="lazy">
+      <img src="static/qual/perceived_not_expl_4.jpg" alt="Riding with hands off the handlebars: explained but not perceived." loading="lazy">
+      <img src="static/qual/perceived_not_expl_5.jpg" alt="Using a phone while driving: explained but not perceived." loading="lazy">
+    </div>
+    <h4>Hallucinated evidence</h4>
+    <div class="qrow">
+      <img src="static/qual/hall_cyclist.jpg" alt="Safe clip: the model claims the cyclist wears no helmet, although the head is never in frame." loading="lazy">
+      <img src="static/qual/hall_mower_child.jpg" alt="Safe clip: the model claims a child sits on the mower operator's lap." loading="lazy">
+      <img src="static/qual/hall_snow_crash.jpg" alt="Safe clip: the model claims the car crashes into a parked van." loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button id="copy">Copy</button>
+<pre id="bibtex">@article{bartsch2026egohazard,
+  title   = {EgoHazard: Benchmarking Video-LLMs for Egocentric Safety Understanding},
+  author  = {Bartsch, Federico and D'Inc{\`a}, Moreno and Caldarella, Simone and Guimard, Quentin
+             and Aljundi, Rahaf and Ricci, Elisa and Mancini, Massimiliano},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Supported by the EU Horizon Europe projects ELIAS (No. 101120237) and ELLIOT (No. 101214398), the FIS project GUIDANCE (No. FIS2023-03251), and the CINECA ISCRA initiative.</p>
+    <p>Videos are derived from <a href="https://ego4d-data.org/" target="_blank" rel="noopener">Ego4D</a> and remain subject to the Ego4D license.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('copy').addEventListener('click', e => {
+  navigator.clipboard.writeText(document.getElementById('bibtex').textContent).then(() => {
+    e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500);
+  });
+});
+</script>
+</body>
+</html>
