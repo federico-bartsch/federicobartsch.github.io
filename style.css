@@ -317,9 +317,9 @@ strong { font-weight: 600; }
 
 .pub-thumb {
   flex-shrink: 0;
-  width: 80px;
-  height: 80px;
-  background: var(--bg-alt);
+  width: 140px;
+  overflow: hidden;
+  background: #fff;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   display: flex;
@@ -483,10 +483,12 @@ strong { font-weight: 600; }
   .theme-toggle { margin-left: 0; }
 
   .pub-item { flex-direction: column; }
-  .pub-thumb { width: 100%; height: 60px; }
+  .pub-thumb { width: 160px; }
 
   .cv-table, .cv-table tbody, .cv-table tr, .cv-table td {
     display: block;
   }
   .cv-date { padding-right: 0; }
 }
+
+.pub-thumb a, .pub-thumb img { display: block; width: 100%; height: auto; }
